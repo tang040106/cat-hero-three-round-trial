@@ -59,7 +59,7 @@ public static class MobileBattleUiPrefabBuilder
         CanvasScaler scaler = root.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(390f, 844f);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
         scaler.matchWidthOrHeight = 0.5f;
         scaler.referencePixelsPerUnit = 100f;
 
@@ -73,14 +73,21 @@ public static class MobileBattleUiPrefabBuilder
             backgroundImage.color = Color.white;
         }
         CreateFullPanel(root.transform, "BackgroundDim", UiColors.BackgroundDim, false);
+        RectTransform contentRoot = new GameObject("ContentRoot", typeof(RectTransform)).GetComponent<RectTransform>();
+        contentRoot.SetParent(root.transform, false);
+        contentRoot.anchorMin = new Vector2(0.5f, 0.5f);
+        contentRoot.anchorMax = new Vector2(0.5f, 0.5f);
+        contentRoot.pivot = new Vector2(0.5f, 0.5f);
+        contentRoot.anchoredPosition = Vector2.zero;
+        contentRoot.sizeDelta = new Vector2(390f, 844f);
 
-        RectTransform topBar = CreatePanel(root.transform, "TopBar", 8f, 8f, 374f, 56f, UiColors.Panel, false);
+        RectTransform topBar = CreatePanel(contentRoot, "TopBar", 8f, 8f, 374f, 56f, UiColors.Panel, false);
         CreatePanel(topBar, "TopGoldLine", 0f, 0f, 374f, 2f, UiColors.Accent, false);
         CreateText(topBar, "Title", 16f, 4f, 232f, 48f, 22, UiColors.Accent, TextAnchor.MiddleLeft, "猫咪英雄 · 三回合试炼");
         CreateText(topBar, "RoundText", 144f, 5f, 214f, 25f, 18, UiColors.Text, TextAnchor.MiddleRight, "回合 1 / 10");
         CreateText(topBar, "SeedText", 144f, 29f, 214f, 18f, 13, UiColors.Muted, TextAnchor.MiddleRight, "固定种子 20261217");
 
-        RectTransform allyColumn = CreateEmptyRect(root.transform, "AllyColumn", 8f, 70f, 183f, 444f);
+        RectTransform allyColumn = CreateEmptyRect(contentRoot, "AllyColumn", 8f, 70f, 183f, 444f);
         var heroes = GameDatabase.CreateHeroes();
         float heroH = 144f;
         for (int i = 0; i < heroes.Count; i++)
@@ -110,7 +117,7 @@ public static class MobileBattleUiPrefabBuilder
         }
 
         BossState boss = GameDatabase.CreateBoss();
-        RectTransform bossPanel = CreatePanel(root.transform, "BossPanel", 199f, 70f, 183f, 188f, UiColors.Panel, false);
+        RectTransform bossPanel = CreatePanel(contentRoot, "BossPanel", 199f, 70f, 183f, 188f, UiColors.Panel, false);
         if (bossSprite != null)
         {
             CreateImage(bossPanel, "BossPortrait", (183f - 72f) * 0.5f, 6f, 72f, 72f, bossSprite, Color.white, true);
@@ -127,19 +134,19 @@ public static class MobileBattleUiPrefabBuilder
             TextAnchor.MiddleCenter, "火克风 1.5× · 水逆风 0.75×");
         elementHint.horizontalOverflow = HorizontalWrapMode.Wrap;
 
-        RectTransform intentPanel = CreatePanel(root.transform, "IntentPanel", 199f, 264f, 183f, 146f, UiColors.PanelDark, false);
+        RectTransform intentPanel = CreatePanel(contentRoot, "IntentPanel", 199f, 264f, 183f, 146f, UiColors.PanelDark, false);
         CreateText(intentPanel, "IntentHeader", 10f, 5f, 163f, 24f, 13, UiColors.Accent, TextAnchor.MiddleLeft, "Boss 意图");
         Text intentBody = CreateText(intentPanel, "BossIntent", 10f, 32f, 163f, 106f, 12, UiColors.Accent,
             TextAnchor.UpperLeft, "当前意图：普攻 20\n目标：当前生命最高的猫\n下回合：蓄力 0（重击 +50%）");
         intentBody.lineSpacing = 0.95f;
 
-        RectTransform logPanel = CreatePanel(root.transform, "LogPanel", 199f, 416f, 183f, 98f, UiColors.PanelDark, false);
+        RectTransform logPanel = CreatePanel(contentRoot, "LogPanel", 199f, 416f, 183f, 98f, UiColors.PanelDark, false);
         CreateText(logPanel, "Prompt", 10f, 3f, 163f, 20f, 12, UiColors.Accent, TextAnchor.MiddleLeft, "拖拽卡牌到战场释放");
         Text logText = CreateText(logPanel, "LogText", 10f, 24f, 163f, 72f, 10, UiColors.Muted, TextAnchor.UpperLeft,
             "战斗开始：固定种子 20261217，玩家先手。\n第 1 回合：能量 3，起手 5 张。");
         logText.lineSpacing = 0.95f;
 
-        RectTransform handPanel = CreatePanel(root.transform, "HandPanel", 8f, 520f, 374f, 316f, UiColors.Panel, false);
+        RectTransform handPanel = CreatePanel(contentRoot, "HandPanel", 8f, 520f, 374f, 316f, UiColors.Panel, false);
         CreatePanel(handPanel, "HandTopLine", 0f, 0f, 374f, 2f, UiColors.Accent, false);
 
         RectTransform handCards = CreateEmptyRect(handPanel, "HandCards", 8f, 4f, 358f, 242f);
@@ -172,7 +179,7 @@ public static class MobileBattleUiPrefabBuilder
         RectTransform endTurn = CreatePanel(handPanel, "EndTurnButton", 252f, 256f, 114f, 48f, UiColors.Danger, false);
         CreateText(endTurn, "Label", 0f, 0f, 114f, 48f, 15, Color.white, TextAnchor.MiddleCenter, "结束回合");
 
-        RectTransform overlay = CreateFullPanel(root.transform, "ResultOverlay", new Color(0.02f, 0.015f, 0.01f, 0.82f), true);
+        RectTransform overlay = CreateFullPanel(contentRoot, "ResultOverlay", new Color(0.02f, 0.015f, 0.01f, 0.82f), true);
         RectTransform resultPanel = CreatePanel(overlay, "ResultPanel", 11f, 237f, 368f, 370f, UiColors.Panel, false);
         Outline resultOutline = resultPanel.gameObject.AddComponent<Outline>();
         resultOutline.effectColor = UiColors.Accent;

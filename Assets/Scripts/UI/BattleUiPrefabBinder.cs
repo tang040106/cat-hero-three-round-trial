@@ -35,19 +35,25 @@ namespace CatHeroTrial.UI
         private RectTransform handPanelRect;
         private Text emptyHandText;
         private GameObject prefabUiInstance;
+        private BattleUiPrefabReference prefabReference;
+        private bool usingMobilePrefab;
 
         private void InstantiatePrefabUi()
         {
-            BattleUiPrefabReference reference = Resources.Load<BattleUiPrefabReference>("BattleUiPrefabReference");
-            if (reference == null || reference.prefab == null)
+            prefabReference = Resources.Load<BattleUiPrefabReference>("BattleUiPrefabReference");
+            if (prefabReference == null || prefabReference.prefab == null)
             {
                 Debug.LogError("BattleUiPrefabReference asset is missing or has no prefab. Runtime layout generation has been disabled.");
                 return;
             }
+            CreatePrefabUiInstance(ShouldUseMobilePrefab());
+        }
 
-            GameObject selectedPrefab = reference.mobilePrefab != null && ShouldUseMobilePrefab()
-                ? reference.mobilePrefab
-                : reference.prefab;
+        private void CreatePrefabUiInstance(bool useMobilePrefab)
+        {
+            if (prefabReference == null || prefabReference.prefab == null) return;
+            usingMobilePrefab = useMobilePrefab && prefabReference.mobilePrefab != null;
+            GameObject selectedPrefab = usingMobilePrefab ? prefabReference.mobilePrefab : prefabReference.prefab;
             prefabUiInstance = Instantiate(selectedPrefab, transform, false);
             prefabUiInstance.name = "BattleUI";
 
@@ -66,6 +72,17 @@ namespace CatHeroTrial.UI
             Canvas.ForceUpdateCanvases();
         }
 
+        private void RebuildPrefabUi(bool useMobilePrefab)
+        {
+            if (prefabUiInstance != null)
+            {
+                prefabUiInstance.SetActive(false);
+                Destroy(prefabUiInstance);
+                prefabUiInstance = null;
+            }
+            CreatePrefabUiInstance(useMobilePrefab);
+        }
+
         private void EnsureEventSystem()
         {
             if (EventSystem.current != null) return;
@@ -76,6 +93,10 @@ namespace CatHeroTrial.UI
         private void BindPrefabUi()
         {
             Transform root = prefabUiInstance.transform;
+            previousPageButton = null;
+            nextPageButton = null;
+            handPageText = null;
+            emptyHandText = null;
 
             roundText = RequireComponent<Text>(root, "RoundText");
             seedText = RequireComponent<Text>(root, "SeedText");

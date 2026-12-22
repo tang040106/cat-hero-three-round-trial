@@ -134,7 +134,7 @@ Unity 菜单或批处理均可。当前编辑器脚本入口：
 - 卡牌文字已限制在极简卡框内部安全区，标题/类型/说明字号提升到约 20/12/15；新截图见 `docs/screenshots/anime-cardtext-fixed-desktop.png`、`docs/screenshots/anime-cardtext-fixed-mobile.png`。
 - 极简卡框 Pass 2 已接入（512×683 RGBA，透明外边距 + 不透明中心）；新截图见 `docs/screenshots/anime-simple-frame-desktop.png`、`docs/screenshots/anime-simple-frame-mobile.png`。
 - 当前尚未补齐日系二次元的元素/能量图标，旧像素图标已移除；卡片目前主要依赖文字说明元素与费用。
-- 尚未完成公网 HTTPS 部署、7 天稳定性验证、真实手机 4G 外观检查。
+- 已完成公网 HTTPS 部署；7 天稳定性观察与真实手机 4G 现场检查仍需继续确认。
 - 尚未录制 3–5 分钟演示视频、一页复盘与最终 AI 证据包。
 - 当前尚无角色动画、战斗特效与音效。
 - 当前混合策略平均 9.40 回合，高于文档 6–8 回合目标但未超过 10 回合上限；这是修复“纯攻击必胜”后的取舍结果，后续可在不恢复攻击单一解的前提下继续压缩节奏。
@@ -144,5 +144,5 @@ Unity 菜单或批处理均可。当前编辑器脚本入口：
 
 - 运行时固定布局不再由 `BuildLayout()` 动态生成，而是实例化 `Assets/Prefabs/BattleUI.prefab`，浏览刷新结果与 Unity 手调预制体一致。
 - 桌面预制体 `Assets/Prefabs/BattleUI.prefab` 是用户手动调整后的最终布局来源；不要运行 `Tools/CatHero/Rebuild BattleUI Prefab`，除非明确希望覆盖这些手动修改。
-- 移动端使用独立 `Assets/Prefabs/BattleUI_Mobile.prefab`（390×844，每页 2 张手牌，带上页/下页按钮），由 `Assets/Resources/BattleUiPrefabReference.asset` 引用；运行时只刷新预制体节点内容，不重建固定布局。
-- 桌面 1280×720 与 1920×1080、移动 390×844 的分页与触摸拖拽均已验证，无 4xx/5xx 或 JS 异常。
+- 移动端使用独立 `Assets/Prefabs/BattleUI_Mobile.prefab`（设计基准 390×844，每页 2 张手牌，带上页/下页按钮），由 `Assets/Resources/BattleUiPrefabReference.asset` 引用；运行时只刷新预制体节点内容，不重建固定布局。\n- 移动预制体使用 `CanvasScaler Expand` + 居中 `ContentRoot`，短屏手机会整体等比缩放，不会把分页按钮和卡牌底部裁出屏幕；运行中横竖屏跨过断点时自动在桌面/移动预制体间切换。
+- 桌面 1280×720 与 1920×1080、移动 390×844/390×700/360×640/360×800 的分页、卡牌边界与触摸拖拽均已验证，无 4xx/5xx 或 JS 异常。

@@ -71,11 +71,19 @@ namespace CatHeroTrial.UI
         {
             if (canvasRt != null && (Screen.width != lastScreenWidth || Screen.height != lastScreenHeight))
             {
-                UpdateScreenMetrics();
-                RecalculatePrefabScreenLayout();
-                if (!isAnimating && engine != null)
+                if (!isAnimating)
                 {
-                    RefreshAll();
+                    bool wantMobilePrefab = ShouldUseMobilePrefab();
+                    if (wantMobilePrefab != usingMobilePrefab)
+                    {
+                        RebuildPrefabUi(wantMobilePrefab);
+                    }
+                    UpdateScreenMetrics();
+                    RecalculatePrefabScreenLayout();
+                    if (engine != null)
+                    {
+                        RefreshAll();
+                    }
                 }
             }
 
