@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>演示视频 · 猫咪英雄 · 三回合试炼</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 20%, #1b2d5c 0%, #070b19 68%); color: #f7f3e8; font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+    main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 48px; }
+    h1 { margin: 0 0 8px; color: #ffe39a; font-size: clamp(26px, 4vw, 42px); letter-spacing: 2px; }
+    .meta { color: #aab9dc; margin-bottom: 22px; line-height: 1.7; }
+    .video-wrap { background: #030712; border: 1px solid rgba(255,227,154,.35); border-radius: 14px; padding: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+    video { display: block; width: 100%; height: auto; border-radius: 8px; background: #000; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    a.button { display: inline-block; padding: 10px 16px; border-radius: 9px; border: 1px solid rgba(143,232,255,.45); color: #9beaff; text-decoration: none; background: rgba(3,8,22,.65); }
+    a.button.primary { color: #ffe39a; border-color: rgba(255,227,154,.55); }
+    .note { margin-top: 18px; color: #98a7c7; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>猫咪英雄 · 三回合试炼 — 演示视频</h1>
+    <div class="meta">3 分 45 秒 · 960×540 · H.264 MP4 · 公网实机录制（加载 → 出牌 → Boss 行动 → 胜利 → 重开）</div>
+    <div class="video-wrap">
+      <video controls preload="metadata" playsinline>
+        <source src="https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@109cf155f5c1ebeac7d26d5c36afa24dd4dc88f6/docs/demo/cathero-demo.mp4" type="video/mp4">
+        你的浏览器不支持 HTML5 视频，请使用下方直链。
+      </video>
+    </div>
+    <div class="links">
+      <a class="button primary" href="https://tang040106.github.io/cat-hero-three-round-trial/">打开在线体验</a>
+      <a class="button" href="https://github.com/tang040106/cat-hero-three-round-trial">查看源码仓库</a>
+      <a class="button" href="https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@109cf155f5c1ebeac7d26d5c36afa24dd4dc88f6/docs/demo/cathero-demo.mp4">MP4 直链</a>
+    </div>
+    <div class="note">演示视频记录了默认种子 20261217 的完整胜利与重开流程；公网入口为 GitHub Pages + jsDelivr 不可变 commit 资源。</div>
+  </main>
+</body>
+</html>
