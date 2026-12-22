@@ -77,14 +77,14 @@ Unity 菜单或批处理均可。当前编辑器脚本入口：
 ## 5. 部署说明
 
 1. 当前公网入口：https://tang040106.github.io/cat-hero-three-round-trial/
-2. `gh-pages` 分支根目录存放 `.nojekyll` 与 WebGL 静态文件；其中 `index.html` 只承载入口页，`Build/` 与 `TemplateData/` 通过 jsDelivr CDN 加载：
-   `https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@gh-pages/`
+2. `gh-pages` 分支根目录存放 `.nojekyll` 与 WebGL 静态文件；其中 `index.html` 只承载入口页，`Build/` 与 `TemplateData/` 通过 jsDelivr 的不可变 commit 地址加载：
+   `https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@<gh-pages-build-commit>/`
 3. 当前最终 WebGL 构建使用 Brotli 压缩 + Unity Decompression Fallback，输出为 `.unityweb` 文件，不要求 GitHub Pages 配置自定义响应头；本地 `tools/serve-webgl.js` 仍可直接预览 `Builds/WebGL/`。
 4. 更新公网版本：
    ```powershell
    powershell -ExecutionPolicy Bypass -File tools\deploy-github-pages.ps1
    ```
-   脚本会更新 `gh-pages`、把入口页资源地址切到 jsDelivr，并刷新 CDN 缓存。
+   脚本会先推送构建提交，再用该提交的不可变哈希重写入口页，避免 jsDelivr 分支缓存延迟。
 5. 修改界面文案后，如出现新汉字/符号，请先按 `tools/fonts/README.md` 重新生成字体子集，再构建 WebGL。
 6. 7 天稳定性与真实手机 4G 现场验收仍需在提交前继续观察。
 ## 6. AI 工作流
