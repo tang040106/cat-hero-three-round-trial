@@ -8,7 +8,7 @@ Unity WebGL 单局回合制卡牌 Demo。本项目按 `HR-REC-CAT-2026-DEMO-01 v
 - 源码仓库：https://github.com/tang040106/cat-hero-three-round-trial
 - 构建产物：`Builds/WebGL/`
 
-GitHub Pages 不支持为 `.gz` 文件配置自定义 `Content-Encoding` 响应头，因此本项目开启了 Unity WebGL **Decompression Fallback**，使 Gzip 构建在 GitHub Pages 和本地 gzip 服务器上都能正常加载。
+公网入口由 GitHub Pages 承载轻量 HTML，WebGL/CSS 重资源从 jsDelivr CDN 加载；Unity 构建使用 **Brotli + Decompression Fallback**，不依赖服务器自定义 `Content-Encoding` 响应头。正式字体已按项目用字做子集化（约 249KB），当前 WebGL 构建总大小约 7.67MB。
 
 ## 2. 本地运行
 
@@ -76,14 +76,17 @@ Unity 菜单或批处理均可。当前编辑器脚本入口：
 
 ## 5. 部署说明
 
-1. 将 `Builds/WebGL/` 静态文件部署到支持 HTTPS 的公网静态托管。
-2. 必须让服务器对 `.gz` 资源返回 `Content-Encoding: gzip`，并设置正确 MIME：
-   - `.js.gz` → `application/javascript`
-   - `.wasm.gz` → `application/wasm`
-   - `.data.gz` → `application/octet-stream`
-3. 推荐响应头：`Cross-Origin-Opener-Policy: same-origin`、`Cross-Origin-Embedder-Policy: require-corp`。
-4. 当前站点已部署到 GitHub Pages：`gh-pages` 分支根目录存放 `Builds/WebGL/` 的静态文件，并包含 `.nojekyll`。GitHub Pages 无法自定义 gzip 响应头，因此构建已开启 Decompression Fallback；本地 `tools/serve-webgl.js` 仍保留正确的 gzip 响应头。
-5. 7 天稳定性与真实手机 4G 现场验收仍需在提交前继续观察。
+1. 当前公网入口：https://tang040106.github.io/cat-hero-three-round-trial/
+2. `gh-pages` 分支根目录存放 `.nojekyll` 与 WebGL 静态文件；其中 `index.html` 只承载入口页，`Build/` 与 `TemplateData/` 通过 jsDelivr CDN 加载：
+   `https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@gh-pages/`
+3. 当前最终 WebGL 构建使用 Brotli 压缩 + Unity Decompression Fallback，输出为 `.unityweb` 文件，不要求 GitHub Pages 配置自定义响应头；本地 `tools/serve-webgl.js` 仍可直接预览 `Builds/WebGL/`。
+4. 更新公网版本：
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File tools\deploy-github-pages.ps1
+   ```
+   脚本会更新 `gh-pages`、把入口页资源地址切到 jsDelivr，并刷新 CDN 缓存。
+5. 修改界面文案后，如出现新汉字/符号，请先按 `tools/fonts/README.md` 重新生成字体子集，再构建 WebGL。
+6. 7 天稳定性与真实手机 4G 现场验收仍需在提交前继续观察。
 ## 6. AI 工作流
 
 最终提交前必须由提交者补充并确认真实的：

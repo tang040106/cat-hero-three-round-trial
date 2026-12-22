@@ -72,6 +72,7 @@ public static class WebGLProjectSetup
     private static void ApplyWebGLTemplate()
     {
         PlayerSettings.WebGL.template = ResponsiveTemplate;
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
         PlayerSettings.WebGL.decompressionFallback = true;
         Debug.Log("WEBGL_TEMPLATE_SET=" + PlayerSettings.WebGL.template +
                   " decompressionFallback=" + PlayerSettings.WebGL.decompressionFallback);

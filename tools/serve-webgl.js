@@ -14,7 +14,8 @@ const types = {
   '.ico': 'image/x-icon',
   '.json': 'application/json; charset=utf-8',
   '.wasm': 'application/wasm',
-  '.data': 'application/octet-stream'
+  '.data': 'application/octet-stream',
+  '.unityweb': 'application/octet-stream'
 };
 
 function logRequest(req, pathname, status) {
