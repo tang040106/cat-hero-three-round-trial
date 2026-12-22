@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 438d717a42144221a9ae31a8372f8ea3, type: 3}
+  m_Name: BattleUiPrefabReference
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 1921610499861140189, guid: fecf6eca99038e646a39de495d54f2e3, type: 3}
+  mobilePrefab: {fileID: 6281551726309418904, guid: 694f2c125577f104a9827ba5b77e5c50, type: 3}

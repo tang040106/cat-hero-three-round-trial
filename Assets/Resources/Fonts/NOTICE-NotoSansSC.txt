@@ -1,0 +1,6 @@
+Noto Sans SC (Variable Font)
+Source: https://fonts.google.com/noto/specimen/Noto+Sans+SC
+Author: Google LLC / Adobe (Noto Project)
+License: SIL Open Font License 1.1
+License URL: https://openfontlicense.org/open-font-license-official-text/
+Usage in project: Runtime Chinese UI font for Unity WebGL.

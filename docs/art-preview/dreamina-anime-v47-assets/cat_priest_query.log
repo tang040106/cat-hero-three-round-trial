@@ -1,0 +1,23 @@
+{
+  "submit_id": "b8cb436a-406c-4570-8b68-c06015312b3d",
+  "prompt": "仅提取并重绘参考图中的白猫治疗祭司，制作独立1:1角色头像卡面。正面半身构图，白色猫耳与毛色、温柔圣洁、白色与青绿色服饰、金色装饰、治疗法杖与柔光，日系二次元卡牌游戏插画，赛璐璐上色，清晰干净线稿，干净简洁背景。画面只有这一只白猫，不要其他角色，不要文字，不要水印，不要像素风，不要中式民俗，不要3D写实。",
+  "gen_status": "success",
+  "result_json": {
+    "images": [
+      {
+        "path": "D:\\策划学习\\CatHeroThreeRoundTrial\\docs\\art-preview\\dreamina-anime-v47-assets\\b8cb436a-406c-4570-8b68-c06015312b3d_image_1.png",
+        "width": 2048,
+        "height": 2048
+      }
+    ],
+    "videos": []
+  },
+  "credit_count": 1,
+  "queue_info": {
+    "queue_idx": 0,
+    "priority": 3,
+    "queue_status": "Finish",
+    "queue_length": 0,
+    "debug_info": "{\"have_no_dreamina_queue_name\":true,\"dreamina_matrix_queue_name\":\"\",\"dreamina_matrix_req_key\":\"\",\"dreamina_matrix_second_req_key\":\"\",\"have_no_queue_name\":false,\"queue_name\":\"high_aes_general_v43\",\"matrix_req_key\":\"Submit:high_aes_general_v43\",\"matrix_second_req_key\":\"\"}"
+  }
+}
