@@ -31,3 +31,5 @@ sysinfo.txt
 
 # Local deployment helpers
 .deploy-gh-pages/
+# Full source font kept locally for regenerating the subset
+tools/fonts/NotoSansSC-VF.full.ttf
