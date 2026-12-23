@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>源码下载与浏览 · 猫咪英雄 · 三回合试炼</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#1a2b54 0%,#0b142b 45%,#070b19 100%);color:#f7f3e8;font-family:"Microsoft YaHei","Noto Sans SC",sans-serif}
+main{max-width:960px;margin:0 auto;padding:34px 18px 54px}h1{color:#ffe39a;font-size:clamp(26px,4vw,40px);margin:0 0 8px}.sub{color:#aab9dc;margin-bottom:24px;line-height:1.8}
+.card{background:rgba(7,11,25,.82);border:1px solid rgba(255,227,154,.28);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+h2{color:#9beaff;font-size:20px;margin:0 0 12px}.note{color:#98a7c7;font-size:14px;line-height:1.8}.btns{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+a.btn{display:inline-block;padding:11px 17px;border-radius:9px;text-decoration:none;border:1px solid rgba(143,232,255,.45);color:#9beaff;background:rgba(3,8,22,.7)}a.btn.primary{color:#ffe39a;border-color:rgba(255,227,154,.6)}
+ul{line-height:1.9;padding-left:22px}li code{background:#111b32;padding:2px 6px;border-radius:4px;color:#c8d9ff}a{color:#9beaff}
+.footer{margin-top:20px;color:#8fa0c5;font-size:13px;text-align:center}
+</style>
+</head>
+<body><main>
+<h1>源码下载与浏览</h1>
+<div class="sub">《猫咪英雄 · 三回合试炼》Unity WebGL 项目 · 2026-12-22 快照</div>
+<div class="card">
+<h2>方式一：直接下载源码 ZIP（推荐）</h2>
+<div class="note">不依赖 github.com，解压后可看到 <code>Assets/</code>、<code>Packages/</code>、<code>ProjectSettings/</code>、<code>Builds/WebGL/</code>、<code>tools/</code>、<code>README.md</code> 和 Markdown 文档。</div>
+<div class="btns">
+<a class="btn primary" href="https://tang040106.github.io/cat-hero-three-round-trial/cat-hero-three-round-trial-source.zip">下载源码 ZIP（GitHub Pages）</a>
+<a class="btn" href="https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@e4ed9e93b053deb8e8079a29d4d2feea8fee0b24/source/cat-hero-three-round-trial-source.zip">下载源码 ZIP（jsDelivr 备用）</a>
+</div>
+</div>
+<div class="card">
+<h2>方式二：直接查看关键源码文件</h2>
+<ul>
+<li><a href="https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@e4ed9e93b053deb8e8079a29d4d2feea8fee0b24/README.md">README.md</a></li>
+<li><a href="https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@e4ed9e93b053deb8e8079a29d4d2feea8fee0b24/Assets/Scripts/Core/GameDatabase.cs">GameDatabase.cs</a> - 卡牌与 Boss 数值</li>
+<li><a href="https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@e4ed9e93b053deb8e8079a29d4d2feea8fee0b24/Assets/Scripts/Core/BattleEngine.cs">BattleEngine.cs</a> - 战斗规则与 Boss 行动</li>
+<li><a href="https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@e4ed9e93b053deb8e8079a29d4d2feea8fee0b24/Assets/Scripts/Core/BattleSimulation.cs">BattleSimulation.cs</a> - 20 局模拟与平衡回归</li>
+<li><a href="https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@e4ed9e93b053deb8e8079a29d4d2feea8fee0b24/Assets/Scripts/UI/BattleGameController.cs">BattleGameController.cs</a> - 游戏入口与回合流程</li>
+<li><a href="https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@e4ed9e93b053deb8e8079a29d4d2feea8fee0b24/Assets/Scripts/UI/BattleUiPrefabBinder.cs">BattleUiPrefabBinder.cs</a> - 预制体绑定与横竖屏切换</li>
+<li><a href="https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@e4ed9e93b053deb8e8079a29d4d2feea8fee0b24/Assets/Prefabs/BattleUI.prefab">BattleUI.prefab</a> - 桌面手调预制体</li>
+<li><a href="https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@e4ed9e93b053deb8e8079a29d4d2feea8fee0b24/docs/ai-workflow.md">docs/ai-workflow.md</a> - AI 工作流说明</li>
+<li><a href="https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@e4ed9e93b053deb8e8079a29d4d2feea8fee0b24/docs/delivery-checklist.md">docs/delivery-checklist.md</a> - 7.1 交付清单</li>
+</ul>
+</div>
+<div class="card">
+<h2>方式三：GitHub 原仓库</h2>
+<div class="note">若当前网络能访问 github.com，可直接打开：</div>
+<div class="btns"><a class="btn" href="https://github.com/tang040106/cat-hero-three-round-trial">https://github.com/tang040106/cat-hero-three-round-trial</a></div>
+</div>
+<div class="card">
+<h2>相关公网页面</h2>
+<div class="btns">
+<a class="btn primary" href="https://tang040106.github.io/cat-hero-three-round-trial/">在线体验</a>
+<a class="btn" href="https://tang040106.github.io/cat-hero-three-round-trial/readme.html">README 公网版</a>
+<a class="btn" href="https://tang040106.github.io/cat-hero-three-round-trial/demo.html">演示视频</a>
+<a class="btn" href="https://tang040106.github.io/cat-hero-three-round-trial/delivery-checklist.pdf">交付清单 PDF</a>
+</div>
+</div>
+<div class="footer">猫咪英雄 · 三回合试炼 · 源码快照</div>
+</main></body></html>
