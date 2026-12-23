@@ -1,4 +1,4 @@
-﻿《猫咪英雄·三回合试炼》7.1 交付清单
+《猫咪英雄·三回合试炼》7.1 交付清单
 生成日期：2026-12-22
 说明：以下地址均为公开 HTTPS 链接，无需登录、无需密码，可直接点击打开或转发。
 
@@ -40,7 +40,7 @@ https://tang040106.github.io/cat-hero-three-round-trial/source.html
 https://tang040106.github.io/cat-hero-three-round-trial/cat-hero-three-round-trial-source.zip
 
 源码 ZIP jsDelivr 备用：
-https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@e4ed9e93b053deb8e8079a29d4d2feea8fee0b24/source/cat-hero-three-round-trial-source.zip
+https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@71a4302087ba22342cc3a26330466148719a13ef/source/cat-hero-three-round-trial-source.zip
 
 本 TXT 公网地址：
 https://tang040106.github.io/cat-hero-three-round-trial/delivery-checklist.txt
@@ -62,7 +62,7 @@ https://github.com/tang040106/cat-hero-three-round-trial
 源码 ZIP 备用：
 https://tang040106.github.io/cat-hero-three-round-trial/cat-hero-three-round-trial-source.zip
 jsDelivr ZIP 备用：
-https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@e4ed9e93b053deb8e8079a29d4d2feea8fee0b24/source/cat-hero-three-round-trial-source.zip
+https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@71a4302087ba22342cc3a26330466148719a13ef/source/cat-hero-three-round-trial-source.zip
 说明：main 公开仓库，包含 Unity 源工程、Builds/WebGL、文档和部署脚本；github.com 不可达时直接下载源码 ZIP
 状态：已完成
 
