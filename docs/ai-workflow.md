@@ -58,4 +58,4 @@
 - 20 局混合模拟与逐局记录：`docs/simulation-results.md`
 - 纯攻击失败截图：`docs/screenshots/balance-attack-only-defeat.png`
 - 手机短屏与横竖屏验证记录：见 README 与长期验收记录
-- 公网演示视频：`docs/demo/cathero-demo.mp4`（3 分 45 秒，960×540，H.264）
+- 公网演示视频：[播放页](https://tang040106.github.io/cat-hero-three-round-trial/demo.html) / [MP4 直链](https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@f75b5d357e551de804abac89444c4a8f63fd63fe/docs/demo/cathero-demo.mp4)（3 分 45 秒，960×540，H.264）

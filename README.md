@@ -7,7 +7,7 @@ Unity WebGL 单局回合制卡牌 Demo。本项目按 `HR-REC-CAT-2026-DEMO-01 v
 - 在线体验：https://tang040106.github.io/cat-hero-three-round-trial/
 - 源码仓库：https://github.com/tang040106/cat-hero-three-round-trial
 - README 公网页面：https://tang040106.github.io/cat-hero-three-round-trial/readme.html
-- 演示视频：https://tang040106.github.io/cat-hero-three-round-trial/demo.html（3 分 45 秒，H.264 MP4）
+- 演示视频：[播放页](https://tang040106.github.io/cat-hero-three-round-trial/demo.html) / [MP4 直链](https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@f75b5d357e551de804abac89444c4a8f63fd63fe/docs/demo/cathero-demo.mp4)（3 分 45 秒，960×540，H.264 MP4）
 - 一页复盘：[docs/one-page-retrospective.md](docs/one-page-retrospective.md)
 - 7.1 交付清单：[PDF 公网版](https://tang040106.github.io/cat-hero-three-round-trial/delivery-checklist.pdf) / [纯文本 TXT](https://tang040106.github.io/cat-hero-three-round-trial/delivery-checklist.txt) / [Markdown](docs/delivery-checklist.md)
 - AI 工作流完整记录：[docs/ai-workflow.md](docs/ai-workflow.md)
@@ -135,7 +135,7 @@ Unity 菜单或批处理均可。当前编辑器脚本入口：
 
 - 20 局模拟与逐局记录：`docs/simulation-results.md`
 - 纯攻击失败截图：`docs/screenshots/balance-attack-only-defeat.png`
-- 公网实机演示视频：`docs/demo/cathero-demo.mp4`（3 分 45 秒，960×540，H.264）
+- 公网实机演示视频：[播放页](https://tang040106.github.io/cat-hero-three-round-trial/demo.html) / [MP4 直链](https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@f75b5d357e551de804abac89444c4a8f63fd63fe/docs/demo/cathero-demo.mp4)（3 分 45 秒，960×540，H.264）
 - 一页复盘：`docs/one-page-retrospective.md`
 - 交付清单：`docs/delivery-checklist.md`
 - 自动化覆盖：核心不变量、重开归零、混合/纯攻击 20 局模拟、默认种子纯攻击失败、桌面与手机交互、横竖屏切换、无 4xx/5xx 与 JS 异常。
