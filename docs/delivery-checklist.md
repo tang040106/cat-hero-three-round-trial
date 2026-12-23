@@ -1,5 +1,7 @@
 # 7.1 交付清单（结合本项目）
 
+- PDF 公网直链：<https://tang040106.github.io/cat-hero-three-round-trial/delivery-checklist.pdf>
+
 | # | 交付物 | PDF 要求 | 本项目交付内容 | 状态 |
 | ---: | --- | --- | --- | --- |
 | 1 | H5 在线链接 | HTTPS、免登录、免邀请码、公网可访问 | https://tang040106.github.io/cat-hero-three-round-trial/ | 已完成；7 天稳定性和真实 4G 待继续观察 |
