@@ -1,0 +1,116 @@
+﻿《猫咪英雄·三回合试炼》7.1 交付清单
+生成日期：2026-12-22
+说明：以下地址均为公开 HTTPS 链接，无需登录、无需密码，可直接点击打开或转发。
+
+============================================================
+一、交付物快捷入口
+============================================================
+
+在线体验（H5 游戏）：
+https://tang040106.github.io/cat-hero-three-round-trial/
+
+交付清单 PDF：
+https://tang040106.github.io/cat-hero-three-round-trial/delivery-checklist.pdf
+
+README 公网版：
+https://tang040106.github.io/cat-hero-three-round-trial/readme.html
+
+演示视频播放页：
+https://tang040106.github.io/cat-hero-three-round-trial/demo.html
+
+演示视频 MP4 直链：
+https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@f75b5d357e551de804abac89444c4a8f63fd63fe/docs/demo/cathero-demo.mp4
+
+一页复盘：
+https://tang040106.github.io/cat-hero-three-round-trial/retrospective.html
+
+AI 工作流说明：
+https://tang040106.github.io/cat-hero-three-round-trial/ai-workflow.html
+
+20 局模拟结果：
+https://tang040106.github.io/cat-hero-three-round-trial/simulation-results.html
+
+公开源码仓库：
+https://github.com/tang040106/cat-hero-three-round-trial
+
+本 TXT 公网地址：
+https://tang040106.github.io/cat-hero-three-round-trial/delivery-checklist.txt
+
+============================================================
+二、PDF 7.1 七项交付清单
+============================================================
+
+1. H5 在线链接
+要求：HTTPS、免登录、免邀请码、公网可访问
+交付内容：
+https://tang040106.github.io/cat-hero-three-round-trial/
+状态：已完成（7 天稳定性和真实手机 4G 现场复查仍待继续观察）
+
+2. 源码仓库
+要求：GitHub/GitLab 链接或 zip，公开仓库或给可访问权限
+交付内容：
+https://github.com/tang040106/cat-hero-three-round-trial
+说明：main 公开仓库，包含 Unity 源工程、Builds/WebGL、文档和部署脚本
+状态：已完成
+
+3. README
+要求：规则、数值、部署步骤、环境变量、AI 提示词、素材授权
+交付内容：
+https://tang040106.github.io/cat-hero-three-round-trial/readme.html
+状态：已完成
+
+4. 演示视频
+要求：MP4/URL 链接；3-5 分钟，从输入开始，证明线上环境
+交付内容：
+https://tang040106.github.io/cat-hero-three-round-trial/demo.html
+视频文件：3 分 45 秒，960×540，H.264 MP4，完整胜利并重开
+状态：已完成并上传
+
+5. 一页复盘
+要求：最难的点、20 局胜率、部署踩坑、下一步
+交付内容：
+https://tang040106.github.io/cat-hero-three-round-trial/retrospective.html
+状态：已完成
+
+6. 素材清单
+要求：名称、来源、工具、授权、链接
+交付内容：
+https://tang040106.github.io/cat-hero-three-round-trial/readme.html#7
+说明：README.md 第 7 节“素材来源与授权”
+状态：已完成
+
+7. AI 工作流说明
+要求：提示词、模块清单、失败案例、总耗时
+交付内容：
+https://tang040106.github.io/cat-hero-three-round-trial/ai-workflow.html
+README 章节：
+https://tang040106.github.io/cat-hero-three-round-trial/readme.html#6-ai
+状态：已完成
+
+============================================================
+三、项目关键数据
+============================================================
+
+- 20 局混合策略：12 胜 / 60.0% / 平均 9.40 回合 / 平均剩余血量 26.60
+- 纯攻击回归：2 / 20 胜（10.0%）；默认种子纯攻击第 6 回合失败
+- 纯防守/治疗回归：0 胜
+- 公网构建：Brotli + Unity Decompression Fallback，约 7.67MB
+- 公网实测：桌面约 5.72 秒、手机约 7.48 秒进入游戏
+- 交互验收：桌面拖拽、手机触摸、分页、横竖屏切换均通过；无 4xx/JS 异常
+
+============================================================
+四、提交前检查
+============================================================
+
+- 公网链接连续 7 天稳定性观察；真实手机 4G 再测一次加载与完整对局
+- 无痕窗口打开公网链接，再检查手机端触摸拖拽、分页和重开
+- 确认 README 中“总耗时约 20 小时”为真实投入记录（当前按文件与会话时间戳估算）
+- 按 PDF 7.2 命名提交包：CAT-DEMO_姓名_YYYYMMDD
+- 通过 BOSS 站内提交链接和附件；不要发微信/QQ/手机号，不要使用需要密码的网盘
+- 提交前复核 README 第 6 节 AI 工作流、第 7 节素材授权与 docs/ai-workflow.md 的证据路径
+
+============================================================
+结论
+============================================================
+
+PDF 7.1 的 7 类交付物均已有对应文件或公网链接。当前唯一未完成的观察项是公网 7 天稳定性和真实手机 4G 现场复查；其余内容已可提交验收。
