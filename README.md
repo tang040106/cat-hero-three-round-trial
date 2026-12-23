@@ -6,6 +6,9 @@ Unity WebGL 单局回合制卡牌 Demo。本项目按 `HR-REC-CAT-2026-DEMO-01 v
 
 - 在线体验：https://tang040106.github.io/cat-hero-three-round-trial/
 - 源码仓库：https://github.com/tang040106/cat-hero-three-round-trial
+- 源码下载/浏览页：https://tang040106.github.io/cat-hero-three-round-trial/source.html
+- 源码 ZIP 备用（不依赖 github.com）：https://tang040106.github.io/cat-hero-three-round-trial/cat-hero-three-round-trial-source.zip
+- 源码 ZIP jsDelivr 备用：https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@e4ed9e93b053deb8e8079a29d4d2feea8fee0b24/source/cat-hero-three-round-trial-source.zip
 - README 公网页面：https://tang040106.github.io/cat-hero-three-round-trial/readme.html
 - 演示视频：[播放页](https://tang040106.github.io/cat-hero-three-round-trial/demo.html) / [MP4 直链](https://cdn.jsdelivr.net/gh/tang040106/cat-hero-three-round-trial@f75b5d357e551de804abac89444c4a8f63fd63fe/docs/demo/cathero-demo.mp4)（3 分 45 秒，960×540，H.264 MP4）
 - 一页复盘：[docs/one-page-retrospective.md](docs/one-page-retrospective.md)
