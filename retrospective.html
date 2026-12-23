@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一页复盘 · 猫咪英雄 · 三回合试炼</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at 50% 0%, #1a2b54 0%, #0b142b 45%, #070b19 100%); color: #172033; font-family: "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif; }
+.topbar { position: sticky; top: 0; z-index: 20; background: rgba(7, 11, 25, .95); border-bottom: 1px solid rgba(255,227,154,.25); backdrop-filter: blur(10px); }
+.topbar-inner { max-width: 1040px; margin: 0 auto; padding: 12px 18px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.brand { color: #ffe39a; font-weight: 800; letter-spacing: 1px; text-decoration: none; }
+.nav a { color: #9beaff; text-decoration: none; margin-left: 14px; font-size: 14px; }
+.nav a:hover { text-decoration: underline; }
+.shell { max-width: 1040px; margin: 26px auto 46px; padding: 0 18px; }
+.card { background: #ffffff; border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: clamp(22px, 4vw, 48px); box-shadow: 0 24px 70px rgba(0,0,0,.45); }
+h1, h2, h3, h4 { color: #0b1630; line-height: 1.35; }
+h1 { font-size: clamp(28px, 4vw, 38px); border-bottom: 3px solid #c7973d; padding-bottom: 12px; }
+h2 { margin-top: 32px; padding-bottom: 6px; border-bottom: 1px solid #d9e1ee; }
+h3 { margin-top: 24px; }
+p, li { font-size: 15px; line-height: 1.8; }
+a { color: #0b5f88; }
+a:hover { color: #a86400; }
+code { font-family: Consolas, "Courier New", monospace; background: #f1f5fb; border: 1px solid #dce5f2; border-radius: 5px; padding: 1px 5px; font-size: 0.92em; }
+pre { background: #0b1630; color: #e6edf7; padding: 14px 16px; border-radius: 10px; overflow-x: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 14px; display: block; overflow-x: auto; }
+th { background: #142544; color: #fff; padding: 9px 10px; text-align: left; white-space: nowrap; }
+td { border: 1px solid #d9e1ee; padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: #f7f9fc; }
+blockquote { margin: 16px 0; padding: 10px 16px; border-left: 4px solid #c7973d; background: #fff8e8; color: #4a3c22; }
+hr { border: 0; border-top: 1px solid #d9e1ee; margin: 26px 0; }
+.footer { margin-top: 20px; color: #aab9dc; font-size: 13px; text-align: center; }
+@media (max-width: 640px) { .nav a { margin-left: 0; margin-right: 12px; display: inline-block; margin-top: 6px; } .card { padding: 20px 16px; border-radius: 12px; } p, li { font-size: 14px; } }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a class="brand" href="https://tang040106.github.io/cat-hero-three-round-trial/">猫咪英雄 · 三回合试炼</a><div class="nav"><a href="https://tang040106.github.io/cat-hero-three-round-trial/">在线体验</a><a href="https://tang040106.github.io/cat-hero-three-round-trial/demo.html">演示视频</a><a href="https://tang040106.github.io/cat-hero-three-round-trial/delivery-checklist.pdf">交付清单 PDF</a><a href="https://tang040106.github.io/cat-hero-three-round-trial/readme.html">README</a></div></div></div>
+<div class="shell"><article class="card">
+<h1 id="_1">《猫咪英雄·三回合试炼》一页复盘</h1>
+<h2 id="_2">项目结果</h2>
+<ul>
+<li>公网体验：https://tang040106.github.io/cat-hero-three-round-trial/</li>
+<li>源码仓库：https://github.com/tang040106/cat-hero-three-round-trial</li>
+<li>公网构建：Unity WebGL + Brotli / Decompression Fallback，约 7.67MB</li>
+<li>20 局混合策略模拟：12 胜 / 60.0%，平均 9.40 回合，平均剩余血量 26.60</li>
+<li>纯攻击回归：2/20 胜（10.0%）；默认种子下纯攻击第 6 回合失败</li>
+<li>纯防守/治疗回归：0 胜，未形成另一条单一解</li>
+<li>公网实测：桌面约 5.72 秒、手机约 7.48 秒进入游戏；桌面拖拽与手机触摸均通过</li>
+</ul>
+<h2 id="_3">最难的点</h2>
+<ol>
+<li>
+<p><strong>数值平衡与单一解排查</strong><br />
+   旧版本虽然 20 局混合策略胜率是 65%，但补测发现纯攻击策略在 20 局和 1000 局样本中都能 100% 获胜，不符合 PDF 3.9“攻守奶要有取舍”。最终通过把 Boss 调为 280 血 / 60 普攻 / 75 重击，恢复 4 张防御/治疗牌并提高盾奶效率，把混合策略稳定在 60% 左右，同时让默认种子纯攻击在第 6 回合失败。<br />
+   关键经验：只看一条预设策略的胜率不够，必须单独检验“只打攻击”“只防守”这类极端策略。</p>
+</li>
+<li>
+<p><strong>手调预制体与运行时刷新的一致性</strong><br />
+   最初运行时仍动态生成布局，浏览器刷新与 Unity 中的手调预制体不一致。最终改为实例化 <code>Assets/Prefabs/BattleUI.prefab</code>，运行时只刷新文本、图片、按钮和牌槽内容；桌面预制体保持为用户手动调整版本。移动端使用独立预制体，并新增 Expand + 居中 ContentRoot，解决短屏手机越界和横竖屏切换问题。</p>
+</li>
+<li>
+<p><strong>Unity WebGL 公网部署</strong><br />
+   直接双击 <code>index.html</code> 会被 <code>file://</code> 安全策略拦截；GitHub Pages 又不能自定义 <code>Content-Encoding</code>。最终采用 Brotli + Decompression Fallback、字体按用字子集化（17.77MB → 249KB）、GitHub Pages 轻入口页 + jsDelivr 不可变 commit 资源地址，解决了加载失败和国内访问慢的问题。</p>
+</li>
+</ol>
+<h2 id="_4">部署踩坑</h2>
+<ul>
+<li><code>file://</code> 打开 Unity WebGL 无法加载同级 <code>.data/.wasm</code> 文件，必须使用 HTTP/HTTPS。</li>
+<li>Gzip/GitHub Pages 响应头不匹配会导致 <code>framework.js</code> 解析失败；开启 Decompression Fallback 后不再依赖自定义响应头。</li>
+<li>GitHub Pages 直接承载大体积构建在部分网络下非常慢；入口页保留在 GitHub Pages，重资源走 jsDelivr CDN。</li>
+<li>jsDelivr 的 <code>@branch</code> 地址有缓存延迟；部署入口页改为固定到不可变 commit hash。</li>
+<li>手机真实浏览器高度小于 390×844 时固定画布会裁切底部分页按钮；改为 <code>CanvasScaler Expand</code> + 居中 <code>ContentRoot</code>。</li>
+<li>运行中旋转屏幕不会自动换预制体；现在跨过横竖屏断点会自动重建桌面/移动预制体。</li>
+</ul>
+<h2 id="_5">下一步</h2>
+<ol>
+<li>继续观察 7 天公网稳定性和真实手机 4G 现场加载时间。</li>
+<li>在不让纯攻击回归通过的前提下，把平均回合数从 9.40 压回 6–8 回合。</li>
+<li>补齐日系元素/能量图标、角色动画、战斗打击反馈与音效。</li>
+<li>提交前按 <code>CAT-DEMO_姓名_YYYYMMDD</code> 生成最终提交包，并通过 BOSS 站内提交链接与附件。</li>
+</ol>
+</article><div class="footer">公网文档页 · 猫咪英雄 · 三回合试炼</div></div>
+</body>
+</html>

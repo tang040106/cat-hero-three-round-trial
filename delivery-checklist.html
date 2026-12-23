@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.1 交付清单 · 猫咪英雄 · 三回合试炼</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at 50% 0%, #1a2b54 0%, #0b142b 45%, #070b19 100%); color: #172033; font-family: "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif; }
+.topbar { position: sticky; top: 0; z-index: 20; background: rgba(7, 11, 25, .95); border-bottom: 1px solid rgba(255,227,154,.25); backdrop-filter: blur(10px); }
+.topbar-inner { max-width: 1040px; margin: 0 auto; padding: 12px 18px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.brand { color: #ffe39a; font-weight: 800; letter-spacing: 1px; text-decoration: none; }
+.nav a { color: #9beaff; text-decoration: none; margin-left: 14px; font-size: 14px; }
+.nav a:hover { text-decoration: underline; }
+.shell { max-width: 1040px; margin: 26px auto 46px; padding: 0 18px; }
+.card { background: #ffffff; border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: clamp(22px, 4vw, 48px); box-shadow: 0 24px 70px rgba(0,0,0,.45); }
+h1, h2, h3, h4 { color: #0b1630; line-height: 1.35; }
+h1 { font-size: clamp(28px, 4vw, 38px); border-bottom: 3px solid #c7973d; padding-bottom: 12px; }
+h2 { margin-top: 32px; padding-bottom: 6px; border-bottom: 1px solid #d9e1ee; }
+h3 { margin-top: 24px; }
+p, li { font-size: 15px; line-height: 1.8; }
+a { color: #0b5f88; }
+a:hover { color: #a86400; }
+code { font-family: Consolas, "Courier New", monospace; background: #f1f5fb; border: 1px solid #dce5f2; border-radius: 5px; padding: 1px 5px; font-size: 0.92em; }
+pre { background: #0b1630; color: #e6edf7; padding: 14px 16px; border-radius: 10px; overflow-x: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 14px; display: block; overflow-x: auto; }
+th { background: #142544; color: #fff; padding: 9px 10px; text-align: left; white-space: nowrap; }
+td { border: 1px solid #d9e1ee; padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: #f7f9fc; }
+blockquote { margin: 16px 0; padding: 10px 16px; border-left: 4px solid #c7973d; background: #fff8e8; color: #4a3c22; }
+hr { border: 0; border-top: 1px solid #d9e1ee; margin: 26px 0; }
+.footer { margin-top: 20px; color: #aab9dc; font-size: 13px; text-align: center; }
+@media (max-width: 640px) { .nav a { margin-left: 0; margin-right: 12px; display: inline-block; margin-top: 6px; } .card { padding: 20px 16px; border-radius: 12px; } p, li { font-size: 14px; } }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a class="brand" href="https://tang040106.github.io/cat-hero-three-round-trial/">猫咪英雄 · 三回合试炼</a><div class="nav"><a href="https://tang040106.github.io/cat-hero-three-round-trial/">在线体验</a><a href="https://tang040106.github.io/cat-hero-three-round-trial/demo.html">演示视频</a><a href="https://tang040106.github.io/cat-hero-three-round-trial/delivery-checklist.pdf">交付清单 PDF</a><a href="https://tang040106.github.io/cat-hero-three-round-trial/readme.html">README</a></div></div></div>
+<div class="shell"><article class="card">
+<h1 id="71">7.1 交付清单（结合本项目）</h1>
+<ul>
+<li>PDF 公网直链：<a href="https://tang040106.github.io/cat-hero-three-round-trial/delivery-checklist.pdf">https://tang040106.github.io/cat-hero-three-round-trial/delivery-checklist.pdf</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>交付物</th>
+<th>PDF 要求</th>
+<th>本项目交付内容</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>H5 在线链接</td>
+<td>HTTPS、免登录、免邀请码、公网可访问</td>
+<td>https://tang040106.github.io/cat-hero-three-round-trial/</td>
+<td>已完成；7 天稳定性和真实 4G 待继续观察</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>源码仓库</td>
+<td>GitHub/GitLab 链接或 zip，公开或给可访问权限</td>
+<td>https://github.com/tang040106/cat-hero-three-round-trial</td>
+<td>已完成，main 公开仓库</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>README</td>
+<td>Markdown/PDF；规则、数值、部署步骤、环境变量、AI 提示词、素材授权</td>
+<td><code>README.md</code>（含本地运行、玩法、数值、部署、AI 工作流与素材清单）</td>
+<td>已完成</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>演示视频</td>
+<td>MP4/URL 链接；3–5 分钟，从输入开始，证明线上环境</td>
+<td><code>docs/demo/cathero-demo.mp4</code>（3 分 45 秒，H.264 MP4）；播放页：https://tang040106.github.io/cat-hero-three-round-trial/demo.html</td>
+<td>已完成并上传</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>一页复盘</td>
+<td>PDF/Markdown；最难的点、20 局胜率、部署踩坑、下一步</td>
+<td><code>docs/one-page-retrospective.md</code></td>
+<td>已完成</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>素材清单</td>
+<td>README 章节；名称、来源、工具、授权、链接</td>
+<td><code>README.md</code> 第 7 节「素材来源与授权」</td>
+<td>已完成</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>AI 工作流说明</td>
+<td>README 章节；提示词、模块清单、失败案例、总耗时</td>
+<td><code>README.md</code> 第 6 节 + <code>docs/ai-workflow.md</code></td>
+<td>已完成</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">提交前检查</h2>
+<ul>
+<li>提交包命名按 PDF 7.2：<code>CAT-DEMO_姓名_YYYYMMDD</code>。</li>
+<li>提交渠道走 BOSS 站内链接与附件，不通过微信/QQ/手机号，不放需要密码的网盘。</li>
+<li>提交前最后再确认：无痕窗口打开公网链接、手机 4G 再开一次、玩到胜负、点击重开、检查 README 与 AI 证据包。</li>
+</ul>
+</article><div class="footer">公网文档页 · 猫咪英雄 · 三回合试炼</div></div>
+</body>
+</html>

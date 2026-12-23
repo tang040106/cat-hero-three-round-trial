@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 局模拟结果 · 猫咪英雄 · 三回合试炼</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at 50% 0%, #1a2b54 0%, #0b142b 45%, #070b19 100%); color: #172033; font-family: "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif; }
+.topbar { position: sticky; top: 0; z-index: 20; background: rgba(7, 11, 25, .95); border-bottom: 1px solid rgba(255,227,154,.25); backdrop-filter: blur(10px); }
+.topbar-inner { max-width: 1040px; margin: 0 auto; padding: 12px 18px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.brand { color: #ffe39a; font-weight: 800; letter-spacing: 1px; text-decoration: none; }
+.nav a { color: #9beaff; text-decoration: none; margin-left: 14px; font-size: 14px; }
+.nav a:hover { text-decoration: underline; }
+.shell { max-width: 1040px; margin: 26px auto 46px; padding: 0 18px; }
+.card { background: #ffffff; border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: clamp(22px, 4vw, 48px); box-shadow: 0 24px 70px rgba(0,0,0,.45); }
+h1, h2, h3, h4 { color: #0b1630; line-height: 1.35; }
+h1 { font-size: clamp(28px, 4vw, 38px); border-bottom: 3px solid #c7973d; padding-bottom: 12px; }
+h2 { margin-top: 32px; padding-bottom: 6px; border-bottom: 1px solid #d9e1ee; }
+h3 { margin-top: 24px; }
+p, li { font-size: 15px; line-height: 1.8; }
+a { color: #0b5f88; }
+a:hover { color: #a86400; }
+code { font-family: Consolas, "Courier New", monospace; background: #f1f5fb; border: 1px solid #dce5f2; border-radius: 5px; padding: 1px 5px; font-size: 0.92em; }
+pre { background: #0b1630; color: #e6edf7; padding: 14px 16px; border-radius: 10px; overflow-x: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 14px; display: block; overflow-x: auto; }
+th { background: #142544; color: #fff; padding: 9px 10px; text-align: left; white-space: nowrap; }
+td { border: 1px solid #d9e1ee; padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: #f7f9fc; }
+blockquote { margin: 16px 0; padding: 10px 16px; border-left: 4px solid #c7973d; background: #fff8e8; color: #4a3c22; }
+hr { border: 0; border-top: 1px solid #d9e1ee; margin: 26px 0; }
+.footer { margin-top: 20px; color: #aab9dc; font-size: 13px; text-align: center; }
+@media (max-width: 640px) { .nav a { margin-left: 0; margin-right: 12px; display: inline-block; margin-top: 6px; } .card { padding: 20px 16px; border-radius: 12px; } p, li { font-size: 14px; } }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a class="brand" href="https://tang040106.github.io/cat-hero-three-round-trial/">猫咪英雄 · 三回合试炼</a><div class="nav"><a href="https://tang040106.github.io/cat-hero-three-round-trial/">在线体验</a><a href="https://tang040106.github.io/cat-hero-three-round-trial/demo.html">演示视频</a><a href="https://tang040106.github.io/cat-hero-three-round-trial/delivery-checklist.pdf">交付清单 PDF</a><a href="https://tang040106.github.io/cat-hero-three-round-trial/readme.html">README</a></div></div></div>
+<div class="shell"><article class="card">
+<h1 id="20">20 局自动模拟结果</h1>
+<blockquote>
+<p>由 Unity 编辑器内自动运行 <code>BattleSimulation.Run(20)</code> 生成。</p>
+</blockquote>
+<ul>
+<li>模拟局数：20</li>
+<li>胜利局数：12</li>
+<li>胜率：60.0%</li>
+<li>平均回合数：9.40</li>
+<li>平均剩余血量：26.60</li>
+<li>平衡参数：Boss 血量 280；普攻 60；重击 75。</li>
+<li>牌库：爪击×4、铁尾防御×2、火焰爪×2、风刃×1、水幕×1、治愈呼噜×1、喵神降临×1（共 12 张）。</li>
+<li>自动策略：攻防奶混合策略；会在 Boss 蓄力回合为下回合重击预铺防御，能避免致命伤时优先补盾/治疗，其余费用优先打伤害并利用火系燃烧联动。</li>
+<li>调整理由：原数值下“只打攻击牌”可以稳定获胜，攻守奶缺少取舍；现将 Boss 调为 280 血 / 60 普攻 / 75 重击，恢复 4 张防御/治疗牌并提高盾奶数值，使混合策略保持 50%–70% 胜率，同时让纯攻击策略明显下降。</li>
+</ul>
+<h2 id="_1">每局记录</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">局</th>
+<th style="text-align: right;">种子</th>
+<th>结果</th>
+<th style="text-align: right;">回合</th>
+<th style="text-align: right;">剩余血量</th>
+<th style="text-align: right;">造成伤害</th>
+<th style="text-align: right;">承受伤害</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1001</td>
+<td>失败（团灭）</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">251</td>
+<td style="text-align: right;">289</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1002</td>
+<td>胜利</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">321</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1003</td>
+<td>胜利</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">242</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1004</td>
+<td>失败（超时）</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">262</td>
+<td style="text-align: right;">321</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1005</td>
+<td>失败（团灭）</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">291</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1006</td>
+<td>胜利</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">226</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1007</td>
+<td>失败（团灭）</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">278</td>
+<td style="text-align: right;">313</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1008</td>
+<td>胜利</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">287</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1009</td>
+<td>胜利</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">293</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1010</td>
+<td>胜利</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">242</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1011</td>
+<td>胜利</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">246</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1012</td>
+<td>失败（团灭）</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">265</td>
+<td style="text-align: right;">275</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1013</td>
+<td>胜利</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">271</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1014</td>
+<td>失败（团灭）</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">265</td>
+<td style="text-align: right;">275</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1015</td>
+<td>胜利</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">222</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1016</td>
+<td>胜利</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">291</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">1017</td>
+<td>失败（团灭）</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">268</td>
+<td style="text-align: right;">287</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">1018</td>
+<td>失败（超时）</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">278</td>
+<td style="text-align: right;">299</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">1019</td>
+<td>胜利</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">317</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1020</td>
+<td>胜利</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">218</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">卡牌使用次数</h2>
+<table>
+<thead>
+<tr>
+<th>卡牌</th>
+<th style="text-align: right;">次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>爪击</td>
+<td style="text-align: right;">132</td>
+</tr>
+<tr>
+<td>铁尾防御</td>
+<td style="text-align: right;">85</td>
+</tr>
+<tr>
+<td>火焰爪</td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr>
+<td>风刃</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr>
+<td>治愈呼噜</td>
+<td style="text-align: right;">37</td>
+</tr>
+<tr>
+<td>水幕</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td>喵神降临</td>
+<td style="text-align: right;">17</td>
+</tr>
+</tbody>
+</table>
+</article><div class="footer">公网文档页 · 猫咪英雄 · 三回合试炼</div></div>
+</body>
+</html>
